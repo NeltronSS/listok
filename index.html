@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c9c5ff"><meta name="description" content="листOk — электронная библиотека учебных материалов по IoT и смежным дисциплинам."><!-- GitHub Pages: разместите index.html в корне репозитория и включите Pages для ветки main. -->
+<title>листOk — электронная библиотека</title>
+<style>
+@import url('data:text/css,');
+:root{
+ --bg:#c9c6ff;--grid:#ffffff2e;--ink:#57418b;--muted:#8a79ae;--line:#8c68bf;
+ --pink:#f5a8df;--pink2:#ffd0eb;--blue:#a8d7ff;--blue2:#d5ecff;
+ --paper:#fffaff;--panel:#fffaff;--shadow:5px 6px 0 #7553a7;--accent:#df78c3;
+ --soft:#f4eaff;--good:#a6e5d1;--warning:#ffe17f;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;background-color:var(--bg);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:22px 22px;transition:background .25s,color .25s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;color:inherit}
+.hidden{display:none!important}
+.app{max-width:1450px;margin:0 auto;padding:24px;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.04em;font-size:21px}
+.brand-mark{width:42px;height:42px;border:2px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#fff,#e8d9ff);display:grid;place-items:center;box-shadow:3px 4px 0 #7854a9}
+.brand-mark svg{width:26px;height:26px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip,.tiny-btn{border:2px solid var(--line);background:var(--paper);border-radius:9px;padding:8px 12px;box-shadow:2px 3px 0 #8867b1;font-size:12px;font-weight:700}
+.tiny-btn{padding:5px 8px;font-size:10px}
+.window{background:var(--panel);border:2px solid var(--line);border-radius:9px;box-shadow:var(--shadow);overflow:hidden}
+.titlebar{height:39px;background:linear-gradient(90deg,var(--pink2),var(--pink));border-bottom:2px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 13px;font-weight:800;font-size:12px;color:#754d9d}
+.window-controls{display:flex;gap:6px}
+.wc{width:20px;height:20px;background:#fffaff;border:2px solid var(--line);border-radius:4px;display:grid;place-items:center;font-size:13px;line-height:1;box-shadow:1px 2px 0 #8867b1}
+.window-body{padding:20px}
+.auth-layout{min-height:calc(100vh - 120px);display:grid;grid-template-columns:1.04fr .96fr;gap:22px;align-items:center}
+.auth-art{min-height:580px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(145deg,#c3d9ff,#e7c8f4 55%,#f7bde4)}
+.auth-art:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:2px solid #fff9;box-shadow:0 0 0 24px #fff3,0 0 0 52px #fff2}
+.floating{position:absolute;border:2px solid var(--line);background:#fffaff;border-radius:9px;box-shadow:4px 5px 0 #7652a2;padding:10px;animation:float 6s ease-in-out infinite}
+.float-a{top:12%;left:8%;transform:rotate(-8deg)}.float-b{right:7%;top:20%;transform:rotate(7deg);animation-delay:-2s}.float-c{bottom:12%;left:14%;transform:rotate(5deg);animation-delay:-3s}
+.folder{width:66px;height:50px;position:relative;border:3px solid #7957ad;border-radius:8px;background:linear-gradient(#c9e8ff,#a6d7ff);margin:7px}
+.folder:before{content:"";position:absolute;left:2px;top:-10px;width:25px;height:11px;background:#c9e8ff;border:3px solid #7957ad;border-bottom:0;border-radius:6px 6px 0 0}
+.folder:after{content:"";position:absolute;width:17px;height:17px;background:#fff;border-radius:50%;left:21px;top:14px;box-shadow:0 0 0 2px #fff}
+.art-title{z-index:1;text-align:center;padding:24px;color:#65438e}
+.art-title h1{font-size:clamp(34px,5vw,62px);line-height:1.02;margin:0 0 12px;letter-spacing:-.05em;text-shadow:3px 4px #fff}
+.art-title p{font-size:14px;max-width:330px;margin:auto;line-height:1.7}
+.auth-card{max-width:520px;width:100%;margin:auto}
+.auth-card .window-body{padding:30px}
+.auth-tabs{display:flex;gap:7px;background:#f1e7ff;padding:5px;border:1px solid #c9b0e8;border-radius:10px;margin:20px 0}
+.auth-tab{flex:1;border:0;background:transparent;padding:10px 8px;border-radius:7px;font-size:12px;font-weight:800;color:#8469a9}
+.auth-tab.active{background:#fff;box-shadow:2px 2px 0 #c5a5dc;color:#68418f}
+h2{font-size:26px;margin:4px 0 8px;letter-spacing:-.03em}
+.lead{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 20px}
+.field{display:grid;gap:6px;margin:12px 0}
+.field label{font-size:10px;letter-spacing:.12em;font-weight:900;color:#8e70b0}
+.field input,.field select,.field textarea{width:100%;border:2px solid #c4a8df;border-radius:8px;padding:12px;background:#fff;color:#55417c;outline:none;box-shadow:inset 2px 2px 0 #f4eaff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#d96fbd;box-shadow:0 0 0 3px #f4c3e8}
+.primary{border:2px solid #8658b1;background:linear-gradient(#f7b8e4,#e88bcc);border-radius:8px;padding:12px 16px;font-weight:900;color:#633b87;box-shadow:3px 4px 0 #7953a5;transition:.15s}
+.primary:hover{transform:translate(-1px,-1px);box-shadow:4px 5px 0 #7953a5}
+.secondary{border:2px solid #9673bd;background:linear-gradient(#d7edff,#a9d8ff);border-radius:8px;padding:10px 13px;font-weight:800;color:#57418b;box-shadow:2px 3px 0 #8968b4}
+.full{width:100%}.linkbtn{border:0;background:none;color:#9a56a9;text-decoration:underline;text-underline-offset:3px;font-size:11px;font-weight:800;padding:10px 0}
+.auth-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:10px;color:#9b88b4}
+.notice{border:1px dashed #b48acb;background:#fbf4ff;border-radius:8px;padding:10px;font-size:11px;line-height:1.5;color:#795a9b;margin-top:12px}
+.demo{display:flex;align-items:center;gap:6px}
+.msg{font-size:11px;line-height:1.5;margin-top:10px;color:#81539b}
+.app-shell{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}
+.sidebar{position:sticky;top:15px}
+.sidebody{padding:14px}
+.user-mini{display:flex;gap:10px;align-items:center;padding:8px 4px 16px;border-bottom:1px dashed #cdb6e3;margin-bottom:12px}
+.avatar{width:37px;height:37px;border:2px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#ffd0eb,#b9dcff);display:grid;place-items:center;font-weight:900}
+.user-mini strong{display:block;font-size:11px}.user-mini small{font-size:9px;color:var(--muted)}
+.navgroup{font-size:9px;letter-spacing:.14em;color:#a38bbd;font-weight:900;margin:15px 7px 7px}
+.nav{width:100%;display:flex;align-items:center;gap:10px;border:1px solid transparent;background:transparent;text-align:left;padding:10px;border-radius:7px;font-size:11px;font-weight:800;color:#8069a5;margin:2px 0}
+.nav svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7}
+.nav:hover,.nav.active{background:#f9e6f5;border-color:#d9b4e1;color:#76468f;box-shadow:2px 2px 0 #e1c4eb}
+.side-note{margin-top:20px;border:1px dashed #c4a4dc;border-radius:8px;padding:10px;background:#faf3ff;font-size:10px;line-height:1.5;color:#8a70a8}
+.main{min-width:0}
+.mainhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.breadcrumb{font-size:10px;color:#987fb3;margin-bottom:5px}
+.mainhead h2{margin:0;font-size:24px}
+.search{display:flex;gap:6px;max-width:360px;width:100%}
+.search input{min-width:0;flex:1;border:2px solid #c5a7df;background:#fffaff;border-radius:8px;padding:10px 12px;color:#57418b;outline:none}
+.hero{background:linear-gradient(110deg,#f8c5e8,#d9d5ff 55%,#bce3ff);position:relative;overflow:hidden;min-height:160px;margin-bottom:15px}
+.hero:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:7%;top:-25px;background:linear-gradient(145deg,#fff9,#c4a4ed);border:1px solid #fff;box-shadow:inset -12px -15px 20px #956bb544,0 12px 30px #8867b144}
+.hero .window-body{position:relative;z-index:1;padding:22px}
+.hero h2{font-size:25px;max-width:520px}.hero p{font-size:11px;color:#795d9b;max-width:480px;line-height:1.6}
+.hero .primary{margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}
+.stat{border:2px solid #b89bd7;border-radius:8px;background:#fffaff;padding:13px;box-shadow:3px 4px 0 #9c7abd}
+.stat small{display:block;font-size:9px;color:#a08bb9;font-weight:800}.stat strong{font-size:23px;display:block;margin:5px 0 1px}.stat span{font-size:9px;color:#9d83b6}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 12px}
+.section-head h3{margin:0;font-size:16px}.section-head p{margin:3px 0 0;font-size:10px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.book{border:2px solid #a987cc;border-radius:8px;background:#fffaff;box-shadow:3px 4px 0 #9a79bd;overflow:hidden;transition:.18s}
+.book:hover{transform:translateY(-3px);box-shadow:4px 7px 0 #9a79bd}
+.cover{height:132px;display:grid;place-items:center;position:relative;overflow:hidden;border-bottom:2px solid #a987cc;background:linear-gradient(135deg,#d4eaff,#c7b9f4)}
+.cover.pink{background:linear-gradient(135deg,#ffd0ec,#e7b5ee)}.cover.blue{background:linear-gradient(135deg,#c7e9ff,#b9c9ff)}.cover.yellow{background:linear-gradient(135deg,#fff0b7,#ffd2df)}.cover.mint{background:linear-gradient(135deg,#c6f0e5,#b9dcff)}
+.cover:before{content:"";position:absolute;width:145px;height:145px;border:1px solid #fff9;border-radius:50%;box-shadow:0 0 0 15px #fff2,0 0 0 30px #fff2}
+.cover svg{width:82px;height:82px;position:relative;z-index:1;filter:drop-shadow(3px 4px 0 #7b5ba344)}
+.bookbody{padding:12px}
+.kind{font-size:8px;letter-spacing:.12em;color:#a17eb9;font-weight:900}
+.book h4{font-size:13px;margin:6px 0 5px;line-height:1.35}
+.book p{font-size:10px;color:#9785af;line-height:1.5;margin:0 0 11px;min-height:30px}
+.bookfoot{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pill{font-size:8px;border:1px solid #d5bee6;background:#f9f1ff;border-radius:20px;padding:4px 7px;color:#8b6ba9}
+.iconbtn{border:1.5px solid #aa8bc9;background:#fff;border-radius:6px;padding:5px 7px;color:#8c65ac}
+.iconbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;display:block}
+.content-panel{padding:18px}
+.table{width:100%;border-collapse:collapse;font-size:11px}.table th{text-align:left;color:#9b83b6;font-size:9px;letter-spacing:.1em;background:#f8f0ff;padding:10px}.table td{padding:11px 10px;border-bottom:1px solid #eee3f6}
+.row-actions{display:flex;gap:5px}
+.empty{border:1px dashed #c3a5da;background:#fcf7ff;padding:28px;text-align:center;border-radius:8px;color:#9b83b6;font-size:12px}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.setting{border:1px solid #e3d3f0;background:#fffaff;border-radius:8px;padding:14px}
+.setting h4{margin:0 0 7px;font-size:12px}.setting p{margin:0 0 10px;font-size:10px;color:#9884b1;line-height:1.5}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}
+.swatch{width:27px;height:27px;border:2px solid #fff;outline:2px solid #a987cc;border-radius:50%;padding:0}
+.modal{position:fixed;inset:0;z-index:30;background:#43305d88;backdrop-filter:blur(5px);display:grid;place-items:center;padding:18px}
+.modalbox{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:2px solid var(--line);border-radius:9px;box-shadow:7px 8px 0 #5c4385}
+.modalbody{padding:20px}.modalbody h3{margin:2px 0 8px}.modalbody p{font-size:11px;color:var(--muted);line-height:1.6}
+.reader{background:#fffdfd;border:1px solid #e4d7ed;border-radius:8px;padding:22px;line-height:1.8;color:#5e4a7e;font-size:13px}
+.reader h2{font-size:20px}
+.toast{position:fixed;bottom:20px;right:20px;z-index:40;background:#fffaff;border:2px solid #9a75bf;border-radius:8px;padding:12px 16px;box-shadow:3px 4px 0 #7957a5;font-size:11px;max-width:320px}
+.welcome-flash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(circle,#fff 0%,#ffe8f8 25%,#c9c5ff 68%,#9d82d1 100%);animation:flashout 2.3s ease forwards;pointer-events:none}
+.welcome-flash:before,.welcome-flash:after{content:"";position:absolute;width:240px;height:240px;border:2px solid #fff;border-radius:50%;animation:ring 1.8s ease-out forwards}
+.welcome-flash:after{animation-delay:.2s}
+.welcome-flash strong{display:block;position:relative;z-index:2;padding:27px 34px;border:2px solid #8c68bf;border-radius:10px;background:linear-gradient(180deg,#ffd0eb 0 34px,#fffaff 34px);box-shadow:6px 7px 0 #7553a7;color:#78519f;text-shadow:2px 2px #fff;font-size:clamp(25px,4vw,42px);animation:welcometext 1.8s ease both}.welcome-flash strong:before{content:"листOk · система";display:block;margin:-15px -20px 20px;padding-bottom:9px;border-bottom:1px solid #d5b5e7;font-size:10px;letter-spacing:.12em;text-align:left;text-shadow:none}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(3.2);opacity:0}}
+@keyframes flashout{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes welcometext{0%{opacity:0;transform:scale(.7);letter-spacing:.2em}35%{opacity:1;transform:scale(1);letter-spacing:0}80%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+@media(max-width:980px){.auth-layout{grid-template-columns:1fr}.auth-art{min-height:290px}.auth-art:before{width:220px;height:220px}.app-shell{grid-template-columns:185px 1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.app{padding:12px}.topbar{align-items:flex-start}.app-shell{grid-template-columns:1fr}.sidebar{position:static}.sidebody{padding:8px}.user-mini{display:none}.navlist{display:flex;overflow:auto;gap:4px}.navgroup,.side-note{display:none}.nav{white-space:nowrap;width:auto;padding:9px}.mainhead{align-items:flex-start;flex-direction:column}.search{max-width:none}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}.cover{height:110px}.auth-art{min-height:240px}.auth-card .window-body{padding:20px}.settings-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.top-actions .chip{padding:6px 8px}.brand{font-size:17px}.stats{gap:7px}}
+body.dark{--bg:#29213f;--grid:#ffffff12;--ink:#eee2ff;--muted:#b9a8d6;--line:#9b7ac4;--paper:#3b3052;--panel:#3a2f50;--shadow:5px 6px 0 #171126;--soft:#49375f}
+body.dark .window,body.dark .stat,body.dark .book,body.dark .setting{color:#eee2ff}
+body.dark .field input,body.dark .field select,body.dark .field textarea,body.dark .search input{background:#2c2340;color:#f5eaff;border-color:#8066a8}
+body.dark .nav{color:#d2bee9}body.dark .nav.active,body.dark .nav:hover{background:#57416d;color:#fff}
+body.dark .book p,body.dark .lead,body.dark .hero p,body.dark .setting p{color:#c1b0d7}
+body.dark .table th{background:#514064;color:#dac8f1}body.dark .table td{border-color:#59496e}body.dark .reader{background:#30263f;color:#f0e5ff}
+body.dark .auth-tabs{background:#4b3b60}body.dark .auth-tab{color:#e0ccef}body.dark .auth-tab.active{background:#665078}
+body.dark .side-note,body.dark .notice{background:#4b3a5f;color:#e5d6f5}
+
+.brand{letter-spacing:.015em}.side-note{font-family:monospace;letter-spacing:.12em;text-align:center;border-style:dashed!important;background:linear-gradient(135deg,#fff8fd,#f0e5ff)!important;color:#8063a2!important}
+.book-meta{display:flex;justify-content:space-between;gap:8px;margin:12px 0 2px;color:#8b6aa8;font-size:10px;font-weight:800}
+.shelf-group{margin-top:22px}.shelf-group h4{display:flex;align-items:center;gap:10px}.shelf-group h4 span{font-size:10px;border:1px solid #c5a7df;border-radius:20px;padding:3px 8px;background:#fff5fc}
+.reader-topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.book-rating{font-size:11px;font-weight:800;color:#9b5798}
+.reader-progress{height:7px;background:#eadcf4;border-radius:10px;overflow:hidden;margin:12px 0 18px}.reader-progress span{display:block;height:100%;background:linear-gradient(90deg,#9b83d4,#ed91ce)}
+.chapter-counter{font:800 10px monospace;letter-spacing:.13em;color:#a477b4;margin-bottom:14px}
+.reader h2{font-size:22px;line-height:1.35}.reader h3{margin-top:24px;color:#8758a4}.reader p,.reader li{font-size:14px;line-height:1.85}.reader li{margin:7px 0}
+.chapter-note{padding:14px;border:1px dashed #c69bd7;border-radius:8px;background:#fff3fb}
+.reader-controls{display:flex;gap:9px;align-items:center;justify-content:space-between;margin-top:16px;flex-wrap:wrap}.reader-controls select,.reader-shelf select{border:2px solid #c5a7df;border-radius:8px;padding:9px;background:#fffaff;color:#57418b;max-width:100%;flex:1}
+.reader-shelf{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:11px;font-weight:800}.reader-shelf select{max-width:220px}
+
+
+.transfer-setting{grid-column:1/-1;background:linear-gradient(125deg,var(--soft),var(--panel))}
+.transfer-actions{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0 9px}
+.transfer-setting small{display:block;color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:600px){.transfer-actions>*{width:100%}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#8054aa" stroke-width="1.8"><path d="M5 4.5h11l3 3V20H5z"/><path d="M16 4.5v3h3M8 11h8M8 14h8M8 17h5"/></svg></div> листOk <span style="font-size:10px;color:#947db3;font-weight:600">/ ЭЛЕКТРОННАЯ БИБЛИОТЕКА</span></div>
+ <div class="top-actions"><button class="chip" id="langTop">RU / EN</button><button class="chip" id="themeTop">Тёмная тема</button><button class="chip" id="helpTop">Помощь</button></div>
+</header>
+
+<section id="authView" class="auth-layout">
+ <div class="window auth-art">
+  <div class="floating float-a"><div class="folder"></div><small style="font-size:9px">LECTURES</small></div>
+  <div class="floating float-b"><svg width="65" height="56" viewBox="0 0 65 56"><path d="M4 13h57v38H4z" fill="#d4eaff" stroke="#7957ad" stroke-width="3"/><path d="M4 13V6h24l7 7" fill="#f7b5e1" stroke="#7957ad" stroke-width="3"/><path d="M16 26h33M16 34h27M16 42h20" stroke="#7957ad" stroke-width="2"/></svg></div>
+  <div class="floating float-c"><svg width="62" height="52" viewBox="0 0 62 52"><path d="M5 8h52v39H5z" fill="#ffd1eb" stroke="#7957ad" stroke-width="3"/><path d="M15 18h32M15 26h32M15 34h21" stroke="#7957ad" stroke-width="2"/></svg></div>
+  <div class="art-title"><div style="font-size:10px;letter-spacing:.22em;font-weight:900;margin-bottom:14px">YOUR LITTLE STUDY CORNER</div><h1>Знания<br>в одном<br>месте.</h1><p>Библиотека лекций, конспектов и полезных материалов. Открой файл — и погрузись в учёбу.</p></div>
+ </div>
+ <div class="window auth-card">
+  <div class="titlebar"><span id="authWindowTitle">Личный кабинет — Листок</span><div class="window-controls"><span class="wc">−</span><span class="wc">□</span><span class="wc">×</span></div></div>
+  <div class="window-body">
+   <div class="micro" style="font-size:9px;letter-spacing:.17em;font-weight:900;color:#a16eb9">ДОБРО ПОЖАЛОВАТЬ В БИБЛИОТЕКУ</div>
+   <h2 id="authHeading">Начнём с регистрации</h2><p class="lead" id="authLead">Создайте аккаунт, чтобы сохранять материалы и собирать собственную учебную полку.</p>
+   <div class="auth-tabs"><button class="auth-tab active" data-auth="register" id="tabRegister">Регистрация</button><button class="auth-tab" data-auth="login" id="tabLogin">Вход</button></div>
+   <form id="registerForm">
+    <div class="field"><label>ВАШЕ ИМЯ</label><input id="regName" required minlength="2" placeholder="Например, Антон Гринин"></div>
+    <div class="field"><label>ЭЛЕКТРОННАЯ ПОЧТА</label><input id="regEmail" type="email" required placeholder="name@example.com"></div>
+    <div class="field"><label>ПАРОЛЬ</label><input id="regPass" type="password" minlength="5" required placeholder="Не менее 5 символов"></div>
+    <button class="primary full" type="submit">Создать аккаунт →</button>
+   </form>
+   <form id="loginForm" class="hidden">
+    <div class="field"><label>ЭЛЕКТРОННАЯ ПОЧТА</label><input id="loginEmail" type="email" required placeholder="name@example.com"></div>
+    <div class="field"><label>ПАРОЛЬ</label><input id="loginPass" type="password" required placeholder="Ваш пароль"></div>
+    <button class="primary full" type="submit">Войти в библиотеку →</button>
+    <button type="button" class="linkbtn" id="forgotOpen">Забыли пароль?</button>
+   </form>
+   <div id="authMsg" class="msg" aria-live="polite"></div>
+   <div class="auth-foot"><span>Сделано с заботой об учёбе</span><div class="demo"><button class="tiny-btn" id="demoToggle">тестовые данные</button></div></div>
+   <div class="notice hidden" id="demoBox"><b>Тестовый аккаунт</b><br>Почта: <code>student@listok.demo</code><br>Пароль: <code>listok2026</code><br><span style="font-size:9px">Можно войти или создать свой аккаунт.</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="appView" class="app-shell hidden">
+ <aside class="window sidebar"><div class="titlebar"><span>MY DESKTOP</span><div class="window-controls"><span class="wc">−</span><span class="wc">□</span></div></div>
+  <div class="sidebody">
+   <div class="user-mini"><div class="avatar" id="userAvatar">A</div><div><strong id="userName">Пользователь</strong><small>учебный профиль</small></div></div>
+   <div class="navgroup">WORKSPACE</div>
+   <div class="navlist">
+    <button class="nav active" data-page="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg>Главная</button>
+    <button class="nav" data-page="library"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM8 5V3h8v2M8 9h8M8 13h8M8 17h5"/></svg>Библиотека</button>
+    <button class="nav" data-page="mybooks"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Избранное</button>
+    <button class="nav" data-page="notes"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>Мои заметки</button>
+    <button class="nav" data-page="schedule"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>План учёбы</button>
+   </div>
+   <div class="navgroup">PREFERENCES</div>
+   <div class="navlist">
+    <button class="nav" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2H9v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h6v2l2 1 2-1 2 4-2 1z"/></svg>Настройки</button>
+    <button class="nav" id="logoutBtn"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4m4-4H9"/></svg>Выйти</button>
+   </div>
+   <div class="side-note">//////////////////////////////</div>
+  </div>
+ </aside>
+ <main class="main">
+  <div class="mainhead"><div><div class="breadcrumb">ЛИСТОК / <span id="crumb">OVERVIEW</span></div><h2 id="pageTitle">Добро пожаловать!</h2></div>
+   <div class="search"><input id="globalSearch" placeholder="Найти материал..."><button class="secondary" id="searchBtn">Найти</button></div>
+  </div>
+  <div id="pageContent"></div>
+ </main>
+</section>
+</div>
+
+<div id="resetModal" class="modal hidden"><div class="modalbox"><div class="titlebar"><span>Восстановление пароля</span><div class="window-controls"><button class="wc" data-close="resetModal">×</button></div></div><div class="modalbody">
+ <h3>Вернём доступ к библиотеке</h3><p>Введите почту, на которую зарегистрирован аккаунт. В демонстрационной версии код будет показан прямо в этом окне.</p>
+ <form id="resetRequest"><div class="field"><label>ЭЛЕКТРОННАЯ ПОЧТА</label><input id="resetEmail" type="email" required placeholder="name@example.com"></div><button class="primary full">Получить код</button></form>
+ <form id="resetConfirm" class="hidden"><div class="notice" id="resetCodeInfo"></div><div class="field"><label>КОД ПОДТВЕРЖДЕНИЯ</label><input id="resetCode" inputmode="numeric" maxlength="6" required></div><div class="field"><label>НОВЫЙ ПАРОЛЬ</label><input id="resetNewPass" type="password" minlength="5" required></div><button class="primary full">Сохранить новый пароль</button></form>
+ <div id="resetMsg" class="msg"></div>
+ <p style="font-size:9px">Это учебный автономный макет: настоящее письмо не отправляется. Для реальной отправки нужен почтовый сервер.</p>
+ </div></div></div>
+
+<div id="helpModal" class="modal hidden"><div class="modalbox"><div class="titlebar"><span>Справка — Листок</span><div class="window-controls"><button class="wc" data-close="helpModal">×</button></div></div><div class="modalbody"><h3>Как пользоваться библиотекой</h3><p><b>Библиотека</b> — каталог материалов. Откройте карточку, чтобы прочитать описание и содержание. Кнопка с закладкой добавляет материал в избранное.</p><p><b>Мои заметки</b> — создавайте личные записи и сохраняйте их на устройстве. <b>План учёбы</b> — добавляйте задачи и отмечайте выполненные.</p><p><b>Настройки</b> — меняйте язык, тему и цвет интерфейса. Данные этого макета сохраняются локально в браузере.</p><button class="primary" data-close="helpModal">Понятно</button></div></div></div>
+
+<div id="readerModal" class="modal hidden"><div class="modalbox"><div class="titlebar"><span id="readerTitle">Материал</span><div class="window-controls"><button class="wc" data-close="readerModal">×</button></div></div><div class="modalbody" id="readerBody"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<div id="welcomeFlash" class="welcome-flash hidden"><strong>Добро пожаловать</strong></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const icons={
+ book:'<svg viewBox="0 0 80 80" fill="none"><path d="M12 17q15-7 28 3v43Q27 53 12 60z" fill="#fff" stroke="#7957ad" stroke-width="3"/><path d="M68 17q-15-7-28 3v43q13-10 28-3z" fill="#f7b6e2" stroke="#7957ad" stroke-width="3"/><path d="M40 20v43" stroke="#7957ad" stroke-width="3"/><path d="M20 30h12m-12 8h12m16-8h12m-12 8h12" stroke="#9c7abd" stroke-width="2"/></svg>',
+ atom:'<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="5" fill="#fff" stroke="#7957ad" stroke-width="2"/><ellipse cx="40" cy="40" rx="32" ry="12" stroke="#7957ad" stroke-width="3"/><ellipse cx="40" cy="40" rx="32" ry="12" transform="rotate(60 40 40)" stroke="#7957ad" stroke-width="3"/><ellipse cx="40" cy="40" rx="32" ry="12" transform="rotate(120 40 40)" stroke="#7957ad" stroke-width="3"/><circle cx="68" cy="40" r="4" fill="#f49ed8"/></svg>',
+ math:'<svg viewBox="0 0 80 80" fill="none"><rect x="12" y="12" width="56" height="56" rx="10" fill="#fff" stroke="#7957ad" stroke-width="3"/><path d="M25 25h30M25 55h30M40 20v40M20 40h40" stroke="#9c78bf" stroke-width="3"/><circle cx="40" cy="40" r="7" fill="#f4a8dc" stroke="#7957ad" stroke-width="2"/></svg>',
+ code:'<svg viewBox="0 0 80 80" fill="none"><rect x="9" y="14" width="62" height="50" rx="7" fill="#fff" stroke="#7957ad" stroke-width="3"/><path d="M9 26h62" stroke="#7957ad" stroke-width="3"/><circle cx="18" cy="20" r="2" fill="#e88bcc"/><circle cx="25" cy="20" r="2" fill="#a8d7ff"/><path d="m31 38-9 7 9 7m18-14 9 7-9 7m-5-17-7 20" stroke="#7957ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ history:'<svg viewBox="0 0 80 80" fill="none"><path d="M15 18h50v46H15z" fill="#fff" stroke="#7957ad" stroke-width="3"/><path d="M24 31h32M24 39h32M24 47h22" stroke="#9c78bf" stroke-width="3"/><path d="M28 12v12m24-12v12" stroke="#7957ad" stroke-width="4" stroke-linecap="round"/></svg>',
+ language:'<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="27" fill="#fff" stroke="#7957ad" stroke-width="3"/><path d="M13 40h54M40 13c-16 17-16 37 0 54m0-54c16 17 16 37 0 54" stroke="#7957ad" stroke-width="2.5"/><path d="M19 25h42M19 55h42" stroke="#b48bcf" stroke-width="2"/></svg>'
+};
+const materials=[
+{id:1,title:"Основы информатики",subject:"Информатика",type:"Конспект",level:"Базовый",color:"blue",icon:"code",desc:"Краткий конспект по ключевым понятиям информатики, устройству компьютера и представлению информации.",body:"<h2>Основы информатики</h2><p>Информатика изучает способы получения, хранения, обработки, передачи и использования информации.</p><h3>Ключевые понятия</h3><ul><li><b>Информация</b> — сведения об объектах и явлениях.</li><li><b>Данные</b> — информация, представленная в форме, пригодной для обработки.</li><li><b>Алгоритм</b> — точное описание последовательности действий для решения задачи.</li></ul><p>Компьютер — универсальное устройство для обработки данных. Его работа основана на взаимодействии аппаратного и программного обеспечения.</p>"},
+{id:2,title:"Математика: функции",subject:"Математика",type:"Лекция",level:"Средний",color:"pink",icon:"math",desc:"Понятие функции, способы задания, область определения и графическое представление.",body:"<h2>Функции и их свойства</h2><p>Функция — зависимость, при которой каждому значению аргумента соответствует единственное значение функции.</p><h3>Что важно помнить</h3><ul><li>Область определения — допустимые значения аргумента.</li><li>Область значений — множество результатов функции.</li><li>График функции — множество точек на координатной плоскости.</li></ul><p>Для анализа функции исследуют её монотонность, нули, чётность и поведение на промежутках.</p>"},
+{id:3,title:"Английский: времена",subject:"Иностранный язык",type:"Шпаргалка",level:"Базовый",color:"yellow",icon:"language",desc:"Сводная памятка по основным временам английского языка с примерами употребления.",body:"<h2>English tenses — quick notes</h2><p><b>Present Simple</b> — привычки и факты: I study every day.</p><p><b>Present Continuous</b> — действие сейчас: I am studying now.</p><p><b>Past Simple</b> — завершённое действие в прошлом: I studied yesterday.</p><p><b>Future Simple</b> — решение или прогноз: I will study tomorrow.</p>"},
+{id:4,title:"Физика: механика",subject:"Физика",type:"Лекция",level:"Средний",color:"mint",icon:"atom",desc:"Движение, скорость, ускорение и базовые законы механики.",body:"<h2>Введение в механику</h2><p>Механика изучает механическое движение тел и взаимодействия между ними.</p><h3>Основные величины</h3><ul><li>Путь — длина траектории.</li><li>Скорость — отношение пути ко времени: v = s / t.</li><li>Ускорение — изменение скорости за единицу времени.</li></ul><p>Законы Ньютона описывают связь между движением тела и действующими на него силами.</p>"},
+{id:5,title:"История: XX век",subject:"История",type:"Подборка",level:"Обзор",color:"pink",icon:"history",desc:"Тематическая подборка материалов о главных процессах и событиях XX века.",body:"<h2>История XX века</h2><p>XX век характеризовался быстрыми технологическими, социальными и политическими изменениями.</p><p>При изучении периода важно сопоставлять причины, ход и последствия событий, работать с несколькими источниками и различать факт и оценку.</p>"},
+{id:6,title:"Алгоритмы и логика",subject:"Информатика",type:"Практика",level:"Средний",color:"blue",icon:"code",desc:"Практические задания на построение алгоритмов, ветвления и циклы.",body:"<h2>Алгоритмы и логика</h2><p>Алгоритм должен быть понятным, конечным и приводить к результату.</p><h3>Базовые конструкции</h3><ul><li>Следование — команды выполняются по порядку.</li><li>Ветвление — выбор действия по условию.</li><li>Цикл — повторение блока команд.</li></ul><p>Перед реализацией алгоритм полезно записать в виде схемы или псевдокода.</p>"}
+,{id:7,title:"Интернет вещей: архитектура IoT",subject:"Интернет вещей",type:"Учебник",level:"Средний",color:"blue",icon:"code",desc:"Архитектура IoT-систем: устройства, шлюзы, сети, платформы, данные и прикладные сервисы.",body:"<h2>Интернет вещей: архитектура IoT</h2><p>Архитектура IoT-систем: устройства, шлюзы, сети, платформы, данные и прикладные сервисы. Материал рассматривает теоретические основы, типовые компоненты, ограничения и способы проверки решений.</p><h3>Основные понятия</h3><ul><li>Назначение и область применения технологии.</li><li>Структура системы и взаимодействие её компонентов.</li><li>Требования к надёжности, безопасности и производительности.</li><li>Методы тестирования и документирования.</li></ul><p>При проектировании учебного IoT-решения важно описать входные данные, формат сообщений, поведение при потере связи и критерии корректной работы.</p>"}
+,{id:8,title:"Датчики и измерительные системы",subject:"Электроника и датчики",type:"Лекция",level:"Средний",color:"mint",icon:"atom",desc:"Температура, влажность, давление, освещённость, движение, точность и калибровка.",body:"<h2>Датчики и измерительные системы</h2><p>Температура, влажность, давление, освещённость, движение, точность и калибровка. Материал рассматривает теоретические основы, типовые компоненты, ограничения и способы проверки решений.</p><h3>Основные понятия</h3><ul><li>Назначение и область применения технологии.</li><li>Структура системы и взаимодействие её компонентов.</li><li>Требования к надёжности, безопасности и производительности.</li><li>Методы тестирования и документирования.</li></ul><p>При проектировании учебного IoT-решения важно описать входные данные, формат сообщений, поведение при потере связи и критерии корректной работы.</p>"}
+,{id:9,title:"Микроконтроллеры и встраиваемые системы",subject:"Микроконтроллеры",type:"Практикум",level:"Средний",color:"pink",icon:"code",desc:"GPIO, таймеры, прерывания, память, интерфейсы I²C, SPI и UART.",body:"<h2>Микроконтроллеры и встраиваемые системы</h2><p>GPIO, таймеры, прерывания, память, интерфейсы I²C, SPI и UART. Материал рассматривает теоретические основы, типовые компоненты, ограничения и способы проверки решений.</p><h3>Основные понятия</h3><ul><li>Назначение и область применения технологии.</li><li>Структура системы и взаимодействие её компонентов.</li><li>Требования к надёжности, безопасности и производительности.</li><li>Методы тестирования и документирования.</li></ul><p>При проектировании учебного IoT-решения важно описать входные данные, формат сообщений, поведение при потере связи и критерии корректной работы.</p>"}
+,{id:10,title:"Компьютерные сети и протоколы",subject:"Компьютерные сети",type:"Лекция",level:"Средний",color:"blue",icon:"language",desc:"TCP/IP, IP-адресация, DNS, HTTP, MQTT, CoAP и беспроводные сети.",body:"<h2>Компьютерные сети и протоколы</h2><p>TCP/IP, IP-адресация, DNS, HTTP, MQTT, CoAP и беспроводные сети. Материал рассматривает теоретические основы, типовые компоненты, ограничения и способы проверки решений.</p><h3>Основные понятия</h3><ul><li>Назначение и область применения технологии.</li><li>Структура системы и взаимодействие её компонентов.</li><li>Требования к надёжности, безопасности и производительности.</li><li>Методы тестирования и документирования.</li></ul><p>При проектировании учебного IoT-решения важно описать входные данные, формат сообщений, поведение при потере связи и критерии корректной работы.</p>"}
+,{id:11,title:"Кибербезопасность умных устройств",subject:"Кибербезопасность",type:"Методичка",level:"Продвинутый",color:"pink",icon:"history",desc:"Модель угроз, безопасная настройка, обновления, ключи и защита данных.",body:"<h2>Кибербезопасность умных устройств</h2><p>Модель угроз, безопасная настройка, обновления, ключи и защита данных. Материал рассматривает теоретические основы, типовые компоненты, ограничения и способы проверки решений.</p><h3>Основные понятия</h3><ul><li>Назначение и область применения технологии.</li><li>Структура системы и взаимодействие её компонентов.</li><li>Требования к надёжности, безопасности и производительности.</li><li>Методы тестирования и документирования.</li></ul><p>При проектировании учебного IoT-решения важно описать входные данные, формат сообщений, поведение при потере связи и критерии корректной работы.</p>"}
+,{id:12,title:"Базы данных и телеметрия",subject:"Базы данных",type:"Курс лекций",level:"Средний",color:"mint",icon:"math",desc:"SQL, временные ряды, схемы данных, индексы и обработка телеметрии.",body:"<h2>Базы данных и телеметрия</h2><p>SQL, временные ряды, схемы данных, индексы и обработка телеметрии. Материал рассматривает теоретические основы, типовые компоненты, ограничения и способы проверки решений.</p><h3>Основные понятия</h3><ul><li>Назначение и область применения технологии.</li><li>Структура системы и взаимодействие её компонентов.</li><li>Требования к надёжности, безопасности и производительности.</li><li>Методы тестирования и документирования.</li></ul><p>При проектировании учебного IoT-решения важно описать входные данные, формат сообщений, поведение при потере связи и критерии корректной работы.</p>"}
+,{id:13,title:"Python для интернета вещей",subject:"Программирование",type:"Практикум",level:"Средний",color:"yellow",icon:"code",desc:"Python, API, обработка ошибок, обмен сообщениями и анализ данных.",body:"<h2>Python для интернета вещей</h2><p>Python, API, обработка ошибок, обмен сообщениями и анализ данных. Материал рассматривает теоретические основы, типовые компоненты, ограничения и способы проверки решений.</p><h3>Основные понятия</h3><ul><li>Назначение и область применения технологии.</li><li>Структура системы и взаимодействие её компонентов.</li><li>Требования к надёжности, безопасности и производительности.</li><li>Методы тестирования и документирования.</li></ul><p>При проектировании учебного IoT-решения важно описать входные данные, формат сообщений, поведение при потере связи и критерии корректной работы.</p>"}
+];
+let users=JSON.parse(localStorage.getItem("listok_users")||"{}");
+if(!users["student@listok.demo"]){users["student@listok.demo"]={name:"Антон Гринин Александрович",email:"student@listok.demo",pass:"listok2026"};localStorage.setItem("listok_users",JSON.stringify(users))}
+let current=null, activePage="home", saved=new Set(JSON.parse(localStorage.getItem("listok_saved")||"[]"));
+let shelf=JSON.parse(localStorage.getItem("listok_shelf")||"{}");
+const ratings=[4.5,4.1,4.6,4.7,4.3,4.4,4.9,4.8,4.7,4.6,4.9,4.5,4.8];
+const opens=[48,53,41,57,36,49,52,47,55,51,44,50,46];
+let notes=JSON.parse(localStorage.getItem("listok_notes")||"[]");
+let tasks=JSON.parse(localStorage.getItem("listok_tasks")||"[]");
+let lang=localStorage.getItem("listok_lang")||"ru";
+let accent=localStorage.getItem("listok_accent")||"pink";
+let dark=localStorage.getItem("listok_dark")==="1";
+function saveUsers(){localStorage.setItem("listok_users",JSON.stringify(users))}
+function msg(text){$("authMsg").textContent=text}
+function authMode(mode){$("registerForm").classList.toggle("hidden",mode!=="register");$("loginForm").classList.toggle("hidden",mode!=="login");$("tabRegister").classList.toggle("active",mode==="register");$("tabLogin").classList.toggle("active",mode==="login");$("authHeading").textContent=mode==="register"?"Начнём с регистрации":"С возвращением!";$("authLead").textContent=mode==="register"?"Создайте аккаунт, чтобы сохранять материалы и собирать собственную учебную полку.":"Войдите, чтобы продолжить работу со своей библиотекой.";msg("")}
+document.querySelectorAll("[data-auth]").forEach(b=>b.onclick=()=>authMode(b.dataset.auth));
+$("demoToggle").onclick=()=>$("demoBox").classList.toggle("hidden");
+$("registerForm").onsubmit=e=>{e.preventDefault();let name=$("regName").value.trim(),email=$("regEmail").value.trim().toLowerCase(),pass=$("regPass").value;if(users[email]){msg("Аккаунт с такой почтой уже существует. Перейдите во вкладку «Вход».");return}users[email]={name,email,pass};saveUsers();$("loginEmail").value=email;authMode("login");msg("Регистрация завершена. Теперь войдите в аккаунт.")};
+$("loginForm").onsubmit=e=>{e.preventDefault();let email=$("loginEmail").value.trim().toLowerCase(),pass=$("loginPass").value;let u=users[email];if(!u||u.pass!==pass){msg("Почта или пароль не совпадают. Проверьте данные.");return}enter(u)};
+function enter(u){current=u;$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("userName").textContent=u.name;$("userAvatar").textContent=(u.name||"L").trim()[0].toUpperCase();$("welcomeFlash").classList.remove("hidden");setTimeout(()=>$("welcomeFlash").classList.add("hidden"),2350);renderPage("home")}
+$("logoutBtn").onclick=()=>{current=null;$("appView").classList.add("hidden");$("authView").classList.remove("hidden");authMode("login")};
+$("forgotOpen").onclick=()=>{$("resetModal").classList.remove("hidden");$("resetRequest").classList.remove("hidden");$("resetConfirm").classList.add("hidden");$("resetMsg").textContent=""};
+let resetPending=null;
+$("resetRequest").onsubmit=e=>{e.preventDefault();let email=$("resetEmail").value.trim().toLowerCase();if(!users[email]){$("resetMsg").textContent="Аккаунт с такой почтой не найден.";return}let code=String(Math.floor(100000+Math.random()*900000));resetPending={email,code};$("resetRequest").classList.add("hidden");$("resetConfirm").classList.remove("hidden");$("resetCodeInfo").innerHTML="Демонстрационный код подтверждения: <b style='font-size:17px;letter-spacing:3px'>"+code+"</b><br>В реальном сервисе он пришёл бы на вашу почту.";$("resetMsg").textContent="Введите код и придумайте новый пароль."};
+$("resetConfirm").onsubmit=e=>{e.preventDefault();if(!resetPending||$("resetCode").value!==resetPending.code){$("resetMsg").textContent="Неверный код. Попробуйте ещё раз.";return}let p=$("resetNewPass").value;users[resetPending.email].pass=p;saveUsers();resetPending=null;$("resetModal").classList.add("hidden");authMode("login");$("loginEmail").value=$("resetEmail").value.toLowerCase();msg("Пароль изменён. Теперь войдите с новым паролем.")};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.add("hidden"));
+$("helpTop").onclick=()=>$("helpModal").classList.remove("hidden");
+$("themeTop").onclick=()=>{dark=!dark;localStorage.setItem("listok_dark",dark?"1":"0");applyTheme()};
+function applyTheme(){document.body.classList.toggle("dark",dark);$("themeTop").textContent=dark?"Светлая тема":"Тёмная тема"}
+const accents={pink:["#c9c6ff","#f5a8df","#a8d7ff"],blue:["#b9d8ff","#a9c5ff","#c8eaff"],mint:["#bce9dd","#a8dfd3","#c9f0e6"],peach:["#f5d0c4","#f2a98e","#ffdfc8"]};
+function applyAccent(){let a=accents[accent];document.documentElement.style.setProperty("--bg",a[0]);document.documentElement.style.setProperty("--pink",a[1]);document.documentElement.style.setProperty("--blue",a[2]);document.documentElement.style.setProperty("--accent",a[1])}
+$("themeTop").onclick=()=>{dark=!dark;localStorage.setItem("listok_dark",dark?"1":"0");applyTheme()};
+$("langTop").onclick=()=>{lang=lang==="ru"?"en":"ru";localStorage.setItem("listok_lang",lang);$("langTop").textContent=lang==="ru"?"RU / EN":"EN / RU";toast(lang==="ru"?"Язык интерфейса: русский":"Language: English");applyLanguage();if(current)renderPage(activePage)};
+function applyLanguage(){
+ const en=lang==="en";
+ document.querySelectorAll(".nav[data-page]").forEach(b=>{const names=en?{home:"Home",library:"Library",mybooks:"My books",notes:"My notes",schedule:"Study plan",settings:"Settings"}:{home:"Главная",library:"Библиотека",mybooks:"Мои книги",notes:"Мои заметки",schedule:"План учёбы",settings:"Настройки"};const svg=b.querySelector("svg");b.textContent="";if(svg)b.appendChild(svg);b.appendChild(document.createTextNode(names[b.dataset.page]||b.dataset.page))});
+ $("helpTop").textContent=en?"Help":"Помощь";
+ $("themeTop").textContent=dark?(en?"Light theme":"Светлая тема"):(en?"Dark theme":"Тёмная тема");
+ $("globalSearch").placeholder=en?"Find a material...":"Найти материал...";
+ if(!current){$("tabRegister").textContent=en?"Sign up":"Регистрация";$("tabLogin").textContent=en?"Log in":"Вход";$("forgotOpen").textContent=en?"Forgot password?":"Забыли пароль?"}
+}
+function toast(t){$("toast").textContent=t;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2500)}
+
+const chapterTopics={"Интернет вещей":["Понятие IoT", "Архитектура системы", "Устройства и идентификаторы", "Шлюзы", "Периферийные вычисления", "Облачные платформы", "Жизненный цикл устройств", "Энергопотребление", "Надёжность", "Телеметрия", "Форматы сообщений", "MQTT", "CoAP", "Wi-Fi и Ethernet", "Bluetooth LE", "Zigbee", "LoRaWAN", "Сотовая связь", "Синхронизация времени", "Обработка событий", "Периферийная аналитика", "Цифровые двойники", "Интеграция API", "Мониторинг", "Масштабирование", "Тестирование", "Документация", "Экономика проекта", "Приватность", "Итоговая архитектура"],"Электроника и датчики":["Основы измерений", "Аналоговые сигналы", "Цифровые сигналы", "Температурные датчики", "Влажность", "Давление", "Освещённость", "Ультразвук", "Акселерометры", "Гироскопы", "Магнитные датчики", "Газовые сенсоры", "Фильтрация помех", "АЦП", "Разрядность", "Погрешность", "Калибровка", "Линейность", "I²C", "SPI", "UART", "Электрические уровни", "Подтяжка линий", "Электромагнитные помехи", "Схемы подключения", "Питание", "Монтаж", "Проверка данных", "Диагностика", "Лабораторный проект"],"Микроконтроллеры":["Архитектура MCU", "Процессорное ядро", "Память Flash и RAM", "GPIO", "Аналоговые входы", "ШИМ", "Таймеры", "Прерывания", "Обработка событий", "I²C", "SPI", "UART", "Подключение датчика", "Исполнительные механизмы", "Дребезг контактов", "Конечные автоматы", "Энергосбережение", "Watchdog", "Загрузка прошивки", "Структура проекта", "Модули программы", "Буферы", "Ошибки", "Отладка", "Логирование", "Измерение потребления", "Обновление", "Тестирование", "Документация", "Итоговая система"],"Компьютерные сети":["Назначение сетей", "TCP/IP", "Канальный уровень", "Ethernet", "IP-адресация", "Подсети", "DHCP", "DNS", "Маршрутизация", "TCP", "UDP", "Порты и сокеты", "HTTP", "HTTPS и TLS", "WebSocket", "MQTT", "CoAP", "Wi-Fi", "Bluetooth", "Zigbee", "Сотовые сети", "NAT", "Межсетевые экраны", "Задержка", "Потеря пакетов", "Диагностика", "Сегментация", "QoS", "Мониторинг", "Проект сети IoT"],"Кибербезопасность":["Активы", "Модель угроз", "Поверхность атаки", "Безопасная разработка", "Аутентификация", "Авторизация", "Пароли и секреты", "Криптография", "Симметричное шифрование", "Открытые ключи", "TLS", "Безопасная загрузка", "Подписанные обновления", "Уязвимости", "Минимальные привилегии", "Сегментация", "Журналы событий", "Резервные копии", "Персональные данные", "Безопасность API", "Физическая защита", "Реагирование", "Оценка риска", "Проверка конфигурации", "Вывод из эксплуатации", "Стандарты", "Аудит", "План исправлений", "Этика", "Итоговая модель защиты"],"Базы данных":["Роль данных IoT", "Моделирование", "Таблицы", "Ключи", "Нормализация", "SQL SELECT", "Фильтрация", "Агрегация", "Группировка", "JOIN", "Индексы", "Транзакции", "Согласованность", "Временные ряды", "Схема телеметрии", "Единицы измерения", "Временные метки", "Очистка данных", "Пропуски", "Аномалии", "Очереди сообщений", "Пакетная обработка", "Потоковая обработка", "Резервирование", "Хранение", "Оптимизация", "Визуализация", "Качество данных", "Проектирование хранилища", "Итоговая аналитика"],"Программирование":["Типы данных", "Условия и циклы", "Функции", "Коллекции", "Строки", "Файлы", "Модули", "Исключения", "Виртуальные окружения", "Зависимости", "Классы", "Итераторы", "Генераторы", "JSON", "HTTP-запросы", "API", "Асинхронность", "Сокеты", "Тайм-ауты", "Логирование", "Тестирование", "Аннотации типов", "Конфигурация", "Телеметрия", "Парсинг", "Дата и время", "Структура проекта", "Читаемость кода", "Документация", "Итоговый проект"]};
+function makeChapters(m){
+ const topics=chapterTopics[m.subject]||Array.from({length:30},(_,i)=>"Раздел "+(i+1));
+ return topics.map((topic,i)=>({title:topic,html:`<h2>${i+1}. ${topic}</h2><p><b>Основная идея.</b> Раздел посвящён теме «${topic}» в рамках курса «${m.title}». При изучении важно понимать назначение рассматриваемого механизма, его входные данные, результат работы и ограничения применения.</p><h3>Теоретическая часть</h3><p>${m.body.replace(/<[^>]*>/g," ").replace(/\s+/g," ").slice(0,420)}. Любая техническая система состоит из взаимосвязанных компонентов. Изменение одного параметра может повлиять на задержку, точность, энергопотребление, надёжность или безопасность всей системы.</p><p>При проектировании сначала формулируют требования, затем выбирают подходящую архитектуру, определяют интерфейсы компонентов и критерии проверки. Отдельно описывают штатный режим, ошибочные входные данные, потерю питания и временное отсутствие связи.</p><h3>Пример применения</h3><p>Представим учебный проект мониторинга помещения. Датчик формирует измерение, контроллер обрабатывает его, а сетевой модуль передаёт сообщение в сервис хранения. Система должна корректно обозначать единицы измерения, добавлять временную метку, обнаруживать недостоверные значения и восстанавливаться после разрыва соединения.</p><h3>Практические выводы</h3><ul><li>Определите, какую задачу решает изучаемый механизм.</li><li>Перечислите его входы, выходы и ограничения.</li><li>Продумайте проверку корректности результата.</li><li>Опишите вероятные ошибки и способы диагностики.</li></ul><h3>Вопросы для самопроверки</h3><ol><li>Какую проблему решает эта тема?</li><li>Какие параметры влияют на результат?</li><li>Как проверить решение в лабораторных условиях?</li><li>Что изменится при увеличении числа устройств?</li></ol><p class="chapter-note"><b>Заметка к лекции.</b> Запишите один вывод своими словами и приведите пример применения в проекте интернета вещей.</p>`}));
+}
+function myBooksHTML(){
+ const groups=[["reading","В процессе"],["done","Прочитано"],["later","Отложено"]];
+ return `<div class="window content-panel"><div class="section-head"><div><h3>Мои книги</h3><p>Открытые материалы и их статус чтения.</p></div></div>${groups.map(([key,label])=>{let list=materials.filter(m=>shelf[m.id]===key);return `<section class="shelf-group"><h4>${label} <span>${list.length}</span></h4>${list.length?booksHTML(list):'<div class="empty">В этой категории пока нет книг.</div>'}</section>`}).join("")}</div>`;
+}
+
+function pageName(p){return (lang==="en"?{home:"Home",library:"Library",mybooks:"My books",notes:"My notes",schedule:"Study plan",settings:"Settings"}:{home:"Главная",library:"Библиотека",mybooks:"Мои книги",notes:"Мои заметки",schedule:"План учёбы",settings:"Настройки"})[p]}
+document.querySelectorAll(".nav[data-page]").forEach(b=>b.onclick=()=>renderPage(b.dataset.page));
+
+function exportListokData(){
+ const keys=["listok_saved","listok_shelf","listok_notes","listok_tasks","listok_lang","listok_accent","listok_dark"];
+ const data={format:"listOk-backup",version:1,createdAt:new Date().toISOString(),profile:{name:current?.name||"",email:current?.email||""},data:{}};
+ keys.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data.data[k]=v});
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="listOk-backup-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ toast("Резервная копия JSON подготовлена");
+}
+function importListokData(file){
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const backup=JSON.parse(String(reader.result||""));
+   if(!backup||backup.format!=="listOk-backup"||backup.version!==1||!backup.data||typeof backup.data!=="object")throw new Error("Формат файла не распознан");
+   const allowed=["listok_saved","listok_shelf","listok_notes","listok_tasks","listok_lang","listok_accent","listok_dark"];
+   const clean={};
+   allowed.forEach(k=>{
+    if(Object.prototype.hasOwnProperty.call(backup.data,k)){
+     const raw=backup.data[k];
+     if(typeof raw!=="string")throw new Error("Некорректное поле: "+k);
+     if(k==="listok_notes"||k==="listok_tasks"||k==="listok_saved"||k==="listok_shelf"){
+      const parsed=JSON.parse(raw);
+      if(k==="listok_notes"&&!Array.isArray(parsed))throw new Error("Файл заметок повреждён");
+      if(k==="listok_tasks"&&!Array.isArray(parsed))throw new Error("Файл задач повреждён");
+      if(k==="listok_saved"&&!Array.isArray(parsed))throw new Error("Список сохранённых материалов повреждён");
+      if(k==="listok_shelf"&&(!parsed||Array.isArray(parsed)||typeof parsed!=="object"))throw new Error("Полка книг повреждена");
+     }
+     if(k==="listok_lang"&&!["ru","en"].includes(raw))throw new Error("Неизвестный язык");
+     if(k==="listok_accent"&&!["pink","blue","mint","peach"].includes(raw))throw new Error("Неизвестная цветовая тема");
+     if(k==="listok_dark"&&!["0","1"].includes(raw))throw new Error("Некорректная настройка темы");
+     clean[k]=raw;
+    }
+   });
+   if(!Object.keys(clean).length)throw new Error("В файле нет данных для переноса");
+   if(!confirm("Импортировать резервную копию? Текущие заметки, задачи, книги и настройки будут заменены данными из файла."))return;
+   Object.entries(clean).forEach(([k,v])=>localStorage.setItem(k,v));
+   toast("Данные импортированы. Обновляем библиотеку…");
+   setTimeout(()=>location.reload(),500);
+  }catch(err){alert("Не удалось импортировать файл JSON.\n"+(err&&err.message?err.message:"Проверьте файл."))}
+ };
+ reader.onerror=()=>alert("Не удалось прочитать выбранный файл.");
+ reader.readAsText(file,"UTF-8");
+}
+function renderPage(p){activePage=p;document.querySelectorAll(".nav[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));$("pageTitle").textContent=pageName(p);$("crumb").textContent=p.toUpperCase();let c=$("pageContent");if(p==="home")c=homeHTML();if(p==="library")c=libraryHTML(materials);if(p==="mybooks")c=myBooksHTML();if(p==="notes")c=notesHTML();if(p==="schedule")c=scheduleHTML();if(p==="settings")c=settingsHTML();$("pageContent").innerHTML=c;bindPage()}
+function homeHTML(){return `<div class="window hero"><div class="window-body"><div style="font-size:9px;letter-spacing:.16em;font-weight:900">УЧЕБНОЕ ПРОСТРАНСТВО</div><h2>Привет, ${esc(current.name.split(" ")[0])}! Что сегодня изучаем?</h2><p>Собрали материалы в одном месте — выбирай тему, сохраняй полезное и двигайся в своём темпе.</p><button class="primary" data-gopage="library">Открыть библиотеку →</button></div></div>
+<div class="stats"><div class="stat"><small>МАТЕРИАЛОВ</small><strong>${materials.length}</strong><span>в каталоге</span></div><div class="stat"><small>МОИ КНИГИ</small><strong>${Object.keys(shelf).length}</strong><span>в вашей библиотеке</span></div><div class="stat"><small>ЗАМЕТКИ</small><strong>${notes.length}</strong><span>личные записи</span></div><div class="stat"><small>ЗАДАЧИ</small><strong>${tasks.filter(t=>!t.done).length}</strong><span>ожидают внимания</span></div></div>
+<div class="section-head"><div><h3>Недавно добавлено</h3><p>Подборка для быстрого старта</p></div><button class="linkbtn" data-gopage="library">Вся библиотека →</button></div>${booksHTML(materials.slice(0,3))}
+<div class="section-head"><div><h3>Ваш учебный уголок</h3><p>Продолжайте в удобном темпе</p></div></div><div class="window content-panel"><p style="font-size:12px;line-height:1.7;margin:0">Совет дня: попробуйте после каждой лекции записать три главные мысли своими словами. Это помогает лучше закрепить материал.</p></div>`}
+function booksHTML(list){if(!list.length)return '<div class="empty">Здесь пока пусто. Загляните в библиотеку.</div>';return `<div class="grid">${list.map(m=>`<article class="book"><div class="cover ${m.color}">${icons[m.icon]}</div><div class="bookbody"><div class="kind">${m.subject.toUpperCase()} · ${m.type.toUpperCase()}</div><h4>${m.title}</h4><p>${m.desc}</p><div class="book-meta"><span>★ ${ratings[m.id-1].toFixed(1)} / 5</span><span>${opens[m.id-1]} открытий</span></div><div class="bookfoot"><span class="pill">${m.level}</span><div class="row-actions"><button class="secondary" style="padding:5px 8px;font-size:9px" data-open="${m.id}">Открыть</button></div></div></div></article>`).join("")}</div>`}
+function libraryHTML(list,only=false){return `<div class="window content-panel"><div class="section-head" style="margin-top:0"><div><h3>${only?"Сохранённые материалы":"Каталог материалов"}</h3><p>${list.length} материалов · учебные конспекты и лекции</p></div><select id="filterSubject" class="chip"><option value="">Все предметы</option>${[...new Set(materials.map(m=>m.subject))].map(s=>`<option>${s}</option>`).join("")}</select></div><div id="bookList">${booksHTML(list)}</div></div>`}
+function notesHTML(){return `<div class="window content-panel"><div class="section-head" style="margin-top:0"><div><h3>Мои заметки</h3><p>Личные мысли, планы и короткие конспекты</p></div></div><form id="noteForm"><div class="field"><label>ЗАГОЛОВОК</label><input id="noteTitle" required placeholder="Например, повторить тему функций"></div><div class="field"><label>ТЕКСТ ЗАМЕТКИ</label><textarea id="noteText" rows="4" required placeholder="Запишите важную мысль..."></textarea></div><button class="primary">Сохранить заметку</button></form><div class="section-head"><h3>Сохранённое</h3></div>${notes.length?`<div class="table-wrap"><table class="table"><thead><tr><th>ЗАМЕТКА</th><th>ДАТА</th><th></th></tr></thead><tbody>${notes.map((n,i)=>`<tr><td><b>${esc(n.title)}</b><br><span style="color:#9884b1">${esc(n.text)}</span></td><td>${n.date}</td><td><button class="iconbtn" data-delnote="${i}">×</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Заметок пока нет. Создайте первую запись выше.</div>'}</div>`}
+function scheduleHTML(){return `<div class="window content-panel"><div class="section-head" style="margin-top:0"><div><h3>План учёбы</h3><p>Составьте небольшой список следующих шагов</p></div></div><form id="taskForm" style="display:flex;gap:8px;flex-wrap:wrap"><input id="taskText" required placeholder="Что нужно сделать?" style="flex:1;min-width:180px;border:2px solid #c5a7df;border-radius:8px;padding:10px"><button class="primary">Добавить задачу</button></form><div style="margin-top:16px">${tasks.length?tasks.map((t,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee3f6"><input type="checkbox" data-task="${i}" ${t.done?"checked":""}><span style="flex:1;font-size:12px;${t.done?"text-decoration:line-through;opacity:.55":""}">${esc(t.text)}</span><button class="iconbtn" data-deltask="${i}">×</button></div>`).join(""):'<div class="empty">План пока пуст. Добавьте первую задачу.</div>'}</div></div>`}
+function settingsHTML(){return `<div class="window content-panel"><h3 style="margin-top:0">Настройки рабочего пространства</h3><p class="lead">Настройте библиотеку под себя. Изменения сохраняются в этом браузере.</p><div class="settings-grid"><div class="setting"><h4>Цвет интерфейса</h4><p>Выберите оттенок рабочего стола и декоративных элементов.</p><div class="swatches">${Object.keys(accents).map(k=>`<button class="swatch" data-accent="${k}" title="${k}" style="background:${accents[k][1]}"></button>`).join("")}</div></div><div class="setting"><h4>Оформление</h4><p>Переключите светлую или тёмную тему.</p><button class="secondary" id="themeSetting">${dark?"Включить светлую":"Включить тёмную"} тему</button></div><div class="setting"><h4>Язык интерфейса</h4><p>Базовое переключение языка интерфейса.</p><button class="secondary" id="langSetting">${lang==="ru"?"Русский":"English"} · переключить</button></div><div class="setting"><h4>Учётная запись</h4><p>Профиль: ${esc(current.email)}</p><button class="secondary" id="showHelp">Открыть справку</button></div><div class="setting transfer-setting"><h4>Перенос данных</h4><p>Сохраните библиотеку в JSON и перенесите её на другое устройство.</p><div class="transfer-actions"><button class="primary" id="exportData">Экспортировать JSON</button><button class="secondary" id="importData">Импортировать JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><small>В резервную копию входят заметки, задачи, личная полка, язык, тема и цвет интерфейса.</small></div></div><div class="notice">В этой учебной версии данные хранятся локально. Не используйте реальные или важные пароли: для промышленного сервиса потребуется серверная авторизация.</div></div>`}
+function bindPage(){document.querySelectorAll("[data-gopage]").forEach(b=>b.onclick=()=>renderPage(b.dataset.gopage));document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openMaterial(+b.dataset.open));
+let f=$("filterSubject");if(f)f.onchange=()=>{let list=materials.filter(m=>(!f.value||m.subject===f.value)&&(activePage!=="saved"||saved.has(m.id)));$("bookList").innerHTML=booksHTML(list);bindPage()};
+let nf=$("noteForm");if(nf)nf.onsubmit=e=>{e.preventDefault();notes.unshift({title:$("noteTitle").value,text:$("noteText").value,date:new Date().toLocaleDateString()});localStorage.setItem("listok_notes",JSON.stringify(notes));renderPage("notes");toast("Заметка сохранена")};
+document.querySelectorAll("[data-delnote]").forEach(b=>b.onclick=()=>{notes.splice(+b.dataset.delnote,1);localStorage.setItem("listok_notes",JSON.stringify(notes));renderPage("notes")});
+let tf=$("taskForm");if(tf)tf.onsubmit=e=>{e.preventDefault();tasks.push({text:$("taskText").value,done:false});localStorage.setItem("listok_tasks",JSON.stringify(tasks));renderPage("schedule")};
+document.querySelectorAll("[data-task]").forEach(b=>b.onchange=()=>{tasks[+b.dataset.task].done=b.checked;localStorage.setItem("listok_tasks",JSON.stringify(tasks));renderPage("schedule")});
+document.querySelectorAll("[data-deltask]").forEach(b=>b.onclick=()=>{tasks.splice(+b.dataset.deltask,1);localStorage.setItem("listok_tasks",JSON.stringify(tasks));renderPage("schedule")});
+document.querySelectorAll("[data-accent]").forEach(b=>b.onclick=()=>{accent=b.dataset.accent;localStorage.setItem("listok_accent",accent);applyAccent();toast("Цвет интерфейса изменён")});
+let ts=$("themeSetting");if(ts)ts.onclick=()=>{dark=!dark;localStorage.setItem("listok_dark",dark?"1":"0");applyTheme();renderPage("settings")};
+let ls=$("langSetting");if(ls)ls.onclick=()=>$("langTop").click();let sh=$("showHelp");if(sh)sh.onclick=()=>$("helpModal").classList.remove("hidden");
+let ex=$("exportData");if(ex)ex.onclick=exportListokData;
+let im=$("importData"), fi=$("importFile");if(im&&fi){im.onclick=()=>fi.click();fi.onchange=()=>{if(fi.files&&fi.files[0])importListokData(fi.files[0]);fi.value=""}}
+}
+function openMaterial(id){
+ let m=materials.find(x=>x.id===id);if(!m)return;
+ if(!shelf[id])shelf[id]="reading";
+ localStorage.setItem("listok_shelf",JSON.stringify(shelf));
+ let chapters=makeChapters(m),page=0;
+ function draw(){
+  $("readerTitle").textContent=m.title;
+  $("readerBody").innerHTML=`<div class="reader-topline"><span class="kind">${m.subject.toUpperCase()} · ${m.type.toUpperCase()}</span><span class="book-rating">★ ${ratings[id-1].toFixed(1)} / 5 · ${opens[id-1]} открытий</span></div><div class="reader-progress"><span style="width:${(page+1)/chapters.length*100}%"></span></div><div class="reader"><div class="chapter-counter">СТРАНИЦА ${page+1} ИЗ ${chapters.length}</div>${chapters[page].html}</div><div class="reader-controls"><button class="secondary" id="prevChapter" ${page===0?"disabled":""}>← Назад</button><select id="chapterSelect">${chapters.map((c,i)=>`<option value="${i}" ${i===page?"selected":""}>${i+1}. ${c.title}</option>`).join("")}</select><button class="primary" id="nextChapter">${page===29?"Завершить":"Далее →"}</button></div><div class="reader-shelf"><label>Статус книги</label><select id="shelfStatus"><option value="reading" ${shelf[id]==="reading"?"selected":""}>В процессе</option><option value="done" ${shelf[id]==="done"?"selected":""}>Прочитано</option><option value="later" ${shelf[id]==="later"?"selected":""}>Отложено</option></select></div>`;
+  $("prevChapter").onclick=()=>{page=Math.max(0,page-1);draw()};
+  $("nextChapter").onclick=()=>{if(page===29){shelf[id]="done";localStorage.setItem("listok_shelf",JSON.stringify(shelf));toast("Книга отмечена как прочитанная");$("readerModal").classList.add("hidden");if(activePage==="mybooks")renderPage("mybooks")}else{page++;draw()}};
+  $("chapterSelect").onchange=e=>{page=+e.target.value;draw()};
+  $("shelfStatus").onchange=e=>{shelf[id]=e.target.value;localStorage.setItem("listok_shelf",JSON.stringify(shelf));toast("Статус книги обновлён")};
+ }
+ draw();$("readerModal").classList.remove("hidden");
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("searchBtn").onclick=()=>search();$("globalSearch").onkeydown=e=>{if(e.key==="Enter")search()};
+function search(){let q=$("globalSearch").value.trim().toLowerCase();if(!q){renderPage("library");return}renderPage("library");let list=materials.filter(m=>(m.title+" "+m.subject+" "+m.desc).toLowerCase().includes(q));$("bookList").innerHTML=booksHTML(list);bindPage();$("pageTitle").textContent="Результаты поиска"}
+$("themeTop").textContent=dark?(lang==="en"?"Light theme":"Светлая тема"):(lang==="en"?"Dark theme":"Тёмная тема");$("langTop").textContent=lang==="ru"?"RU / EN":"EN / RU";applyTheme();applyAccent();applyLanguage();
+</script>
+</body>
+</html>
